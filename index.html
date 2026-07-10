@@ -161,6 +161,41 @@
   .center-cta { text-align:center; margin-top:26px; }
   .empty-note { text-align:center; font-size:12.5px; color:var(--faint); font-family:var(--mono); padding:8px 0 0; }
 
+  /* roles & permissions */
+  .role-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .role-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; cursor:pointer; transition:border-color .14s; text-align:left; font-family:inherit; }
+  .role-card:hover { border-color:var(--accent); }
+  .role-card.sel { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .role-card .rc-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .role-card .rc-name { font-family:var(--display); font-weight:600; font-size:15px; color:var(--ink); }
+  .role-card .rc-desc { font-size:12.5px; color:var(--muted); min-height:34px; }
+  .role-card .rc-meta { display:flex; gap:7px; margin-top:10px; flex-wrap:wrap; }
+  .role-card .rc-pill { font-family:var(--mono); font-size:10px; padding:3px 8px; border-radius:14px; background:var(--line-soft); color:var(--muted); }
+  .role-card .rc-acts { display:flex; gap:6px; margin-top:12px; }
+
+  .matrix-wrap { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; overflow-x:auto; }
+  .mx-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  .mx-title { font-family:var(--display); font-weight:600; font-size:16px; }
+  .mx-sub { font-size:12.5px; color:var(--muted); }
+  table.mx { width:100%; border-collapse:collapse; min-width:560px; }
+  table.mx th, table.mx td { padding:10px 8px; text-align:center; border-bottom:1px solid var(--line-soft); }
+  table.mx th:first-child, table.mx td:first-child { text-align:left; }
+  table.mx thead th { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); font-weight:400; }
+  table.mx tbody tr:last-child td { border-bottom:0; }
+  .mx-mod { font-size:13px; font-weight:500; }
+  .mx-all { font-family:var(--mono); font-size:10px; color:var(--accent-ink); cursor:pointer; background:none; border:0; padding:2px 4px; }
+  .mx-all:hover { text-decoration:underline; }
+  .cbx { width:19px; height:19px; border-radius:5px; border:1.5px solid var(--line); background:var(--canvas); display:inline-grid; place-items:center; cursor:pointer; transition:background .1s, border-color .1s; }
+  .cbx svg { width:11px; height:11px; color:#fff; opacity:0; }
+  .cbx.on { background:var(--accent); border-color:var(--accent); }
+  .cbx.on svg { opacity:1; }
+  .cbx.lock { opacity:.55; cursor:not-allowed; }
+  .mx-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; flex-wrap:wrap; }
+  .mx-count { font-family:var(--mono); font-size:11.5px; color:var(--muted); }
+  .lock-note { display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--amber-ink); background:var(--amber-soft); border-radius:9px; padding:8px 12px; margin-bottom:14px; }
+
+  @media (max-width: 860px) { .role-grid { grid-template-columns:1fr; } }
+
   @media (max-width: 860px) { .cards3 { grid-template-columns:1fr; } .cards2 { grid-template-columns:1fr; } .stat-band { grid-template-columns:repeat(2,1fr); } .nav-links { display:none; } body.authed #adminnav { display:none; } .frow2 { grid-template-columns:1fr; } .bar .bl { width:88px; } }
   @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important;} }
 
@@ -184,11 +219,12 @@
     <button data-s="login" class="on">01 Login</button>
     <button data-s="home">02 Dashboard</button>
     <button data-s="users">03 Users</button>
-    <button data-s="plans">04 Memberships</button>
-    <button data-s="opps">05 Opportunities</button>
-    <button data-s="cms">06 CMS</button>
-    <button data-s="broadcasts">07 Notifications</button>
-    <button data-s="reports">08 Reports</button>
+    <button data-s="roles">04 Roles &amp; permissions</button>
+    <button data-s="plans">05 Memberships</button>
+    <button data-s="opps">06 Opportunities</button>
+    <button data-s="cms">07 CMS</button>
+    <button data-s="broadcasts">08 Notifications</button>
+    <button data-s="reports">09 Reports</button>
   </div>
 </div>
 
@@ -201,6 +237,7 @@
     <nav class="nav-links" id="adminnav">
       <a data-s="home" onclick="go('home')">Dashboard</a>
       <a data-s="users" onclick="go('users')">Users</a>
+      <a data-s="roles" onclick="go('roles')">Roles</a>
       <a data-s="plans" onclick="go('plans')">Memberships</a>
       <a data-s="opps" onclick="go('opps')">Opportunities</a>
       <a data-s="cms" onclick="go('cms')">CMS</a>
@@ -336,9 +373,9 @@
         </div>
         <div class="lrow">
           <span class="m-av">SB</span>
-          <div class="main"><div class="t">Sofia Bell</div><div class="s">Administrator · sofia@podcastpathway.com</div></div>
+          <div class="main"><div class="t">Sofia Bell</div><div class="s">Administrator · Finance role · sofia@podcastpathway.com</div></div>
           <span class="st st-blue">Admin</span>
-          <div class="acts"><button class="btn btn-ghost btn-sm">Permissions</button></div>
+          <div class="acts"><button class="btn btn-soft btn-sm" onclick="go('roles')">Permissions</button></div>
         </div>
         <div class="lrow">
           <span class="m-av">LP</span>
@@ -352,7 +389,117 @@
   </div>
 </section>
 
-<!-- ============ 04 MEMBERSHIPS ============ -->
+<!-- ============ 04 ROLES & PERMISSIONS ============ -->
+<section class="screen" id="s-roles">
+  <div class="hero-s wrap">
+    <span class="hero-badge">Roles &amp; permissions</span>
+    <h1>Who can do <em>what</em></h1>
+    <p>Create admin-level roles like Finance or Marketing, and grant each one create, read, update, and delete rights per module.</p>
+  </div>
+
+  <div class="sect" style="padding-top:34px;">
+    <div class="wrap">
+      <div class="stat-band">
+        <div><div class="n">5</div><div class="l">Admin roles</div></div>
+        <div><div class="n">40</div><div class="l">Permissions available</div></div>
+        <div><div class="n">10</div><div class="l">Modules</div></div>
+        <div><div class="n">6</div><div class="l">Admins assigned</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect" style="padding-top:8px;">
+    <div class="wrap">
+      <div class="shead">
+        <div class="kicker">Roles</div>
+        <h2>Admin roles</h2>
+        <p>Select a role to view and edit its permissions. Roles apply to administrators only — hosts and guests are unaffected.</p>
+      </div>
+      <div class="role-grid" id="roleGrid"></div>
+      <div class="center-cta">
+        <button class="btn btn-primary" onclick="newRole()">+ Create role</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sect tinted">
+    <div class="wrap">
+      <div class="shead">
+        <div class="kicker">Permission matrix</div>
+        <h2 id="mxHeading">Permissions</h2>
+        <p>Every module, with create / read / update / delete. Changes apply to all admins holding this role.</p>
+      </div>
+
+      <div id="lockNote" class="lock-note" style="display:none;max-width:900px;margin:0 auto 14px;">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span>Super Admin is a system role. Its permissions are locked and cannot be edited or removed.</span>
+      </div>
+
+      <div class="matrix-wrap" style="max-width:900px;margin:0 auto;">
+        <div class="mx-head">
+          <div>
+            <div class="mx-title" id="mxRoleName">Finance</div>
+            <div class="mx-sub" id="mxRoleDesc">Memberships, revenue, and reporting</div>
+          </div>
+          <div style="display:flex;gap:7px;">
+            <button class="btn btn-ghost btn-sm" onclick="setAll(false)">Clear all</button>
+            <button class="btn btn-ghost btn-sm" onclick="setAll(true)">Grant all</button>
+          </div>
+        </div>
+
+        <table class="mx">
+          <thead>
+            <tr>
+              <th style="width:34%;">Module</th>
+              <th>Create</th><th>Read</th><th>Update</th><th>Delete</th>
+              <th style="width:60px;"></th>
+            </tr>
+          </thead>
+          <tbody id="mxBody"></tbody>
+        </table>
+
+        <div class="mx-foot">
+          <span class="mx-count" id="mxCount">0 of 40 permissions granted</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="renderMatrix()">Reset</button>
+            <button class="btn btn-primary btn-sm" id="mxSave">Save permissions</button>
+          </div>
+        </div>
+      </div>
+      <p class="empty-note">Read is required for a module to appear in that admin's navigation</p>
+    </div>
+  </div>
+
+  <div class="sect">
+    <div class="wrap">
+      <div class="shead">
+        <div class="kicker" id="formKicker">New role</div>
+        <h2 id="formTitle">Create a role</h2>
+        <p>Name the role, describe it, then set its permissions in the matrix above.</p>
+      </div>
+      <div class="form-card">
+        <div class="fld"><label>Role name</label><input id="roleName" placeholder="Finance"></div>
+        <div class="fld"><label>Description</label><input id="roleDesc" placeholder="Memberships, revenue, and reporting"></div>
+        <div class="fld"><label>Start from</label>
+          <select id="roleBase">
+            <option value="none">No permissions</option>
+            <option value="read">Read-only (all modules)</option>
+            <option value="finance">Copy: Finance</option>
+            <option value="marketing">Copy: Marketing</option>
+          </select>
+          <div class="hint">You can fine-tune every permission afterwards.</div>
+        </div>
+        <div style="display:flex;gap:9px;">
+          <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="saveRole()">Save role</button>
+          <button class="btn btn-ghost" style="flex:1;justify-content:center;" onclick="cancelRole()">Cancel</button>
+        </div>
+      </div>
+      <p class="empty-note">Actions: Create · Read · Update · Delete · Duplicate — system roles cannot be deleted</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 MEMBERSHIPS ============ -->
 <section class="screen" id="s-plans">
   <div class="hero-s wrap">
     <span class="hero-badge">Membership management</span>
@@ -603,7 +750,192 @@
 </section>
 
 <script>
-  const screens = ['login','home','users','plans','opps','cms','broadcasts','reports'];
+  const MODULES = ['Dashboard','Users','Roles & permissions','Memberships & plans','Opportunities','Applications','CMS & content','Notifications','Reports & analytics','Platform settings'];
+  const ACTS = ['c','r','u','d'];
+  const TOTAL = MODULES.length * ACTS.length;
+
+  function blank(){ return MODULES.map(()=>({c:false,r:false,u:false,d:false})); }
+  function full(){ return MODULES.map(()=>({c:true,r:true,u:true,d:true})); }
+  function readOnly(){ return MODULES.map(()=>({c:false,r:true,u:false,d:false})); }
+  function fromMap(map){ return MODULES.map((m,i)=>Object.assign({c:false,r:false,u:false,d:false}, map[i]||{})); }
+
+  // r = read, c = create, u = update, d = delete
+  let ROLES = [
+    { id:'super', name:'Super Admin', desc:'Full platform control, including roles and settings.', admins:2, system:true, perms: full() },
+    { id:'finance', name:'Finance', desc:'Memberships, revenue, and reporting.', admins:1, perms: fromMap([
+        {r:true}, {r:true}, {}, {c:true,r:true,u:true,d:true}, {r:true}, {r:true}, {}, {}, {r:true}, {}
+      ]) },
+    { id:'marketing', name:'Marketing', desc:'Site content, broadcasts, and analytics.', admins:1, perms: fromMap([
+        {r:true}, {r:true}, {}, {r:true}, {r:true}, {}, {c:true,r:true,u:true,d:true}, {c:true,r:true,u:true}, {r:true}, {}
+      ]) },
+    { id:'support', name:'Support', desc:'User accounts and marketplace moderation.', admins:2, perms: fromMap([
+        {r:true}, {c:true,r:true,u:true}, {}, {r:true}, {r:true,u:true,d:true}, {r:true,u:true}, {}, {r:true}, {}, {}
+      ]) },
+    { id:'content', name:'Content Manager', desc:'CMS pages and platform notifications.', admins:0, perms: fromMap([
+        {r:true}, {}, {}, {}, {r:true}, {}, {c:true,r:true,u:true,d:true}, {c:true,r:true,u:true}, {}, {}
+      ]) },
+  ];
+
+  let selectedId = 'finance';
+  let draft = null;        // permissions being edited
+  let editingNew = false;
+
+  const sel = ()=> ROLES.find(r=>r.id===selectedId);
+  const countPerms = p => p.reduce((n,m)=> n + ACTS.filter(a=>m[a]).length, 0);
+
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+
+  function renderRoles(){
+    const g = document.getElementById('roleGrid');
+    if(!g) return;
+    g.innerHTML = '';
+    ROLES.forEach(r=>{
+      const c = document.createElement('div');
+      c.className = 'role-card' + (r.id===selectedId ? ' sel':'');
+      c.onclick = (e)=>{ if(e.target.tagName!=='BUTTON'){ selectRole(r.id); } };
+      c.innerHTML =
+        '<div class="rc-top"><span class="rc-name">'+r.name+'</span>'+
+          (r.system ? '<span class="st st-blue">System</span>' : '<span class="st st-gray">Custom</span>')+
+        '</div>'+
+        '<div class="rc-desc">'+r.desc+'</div>'+
+        '<div class="rc-meta"><span class="rc-pill">'+countPerms(r.perms)+' / '+TOTAL+' permissions</span>'+
+          '<span class="rc-pill">'+r.admins+' admin'+(r.admins===1?'':'s')+'</span></div>'+
+        '<div class="rc-acts">'+
+          '<button class="btn btn-soft btn-sm">Edit</button>'+
+          '<button class="btn btn-ghost btn-sm">Duplicate</button>'+
+          (r.system ? '' : '<button class="btn btn-danger btn-sm">Delete</button>')+
+        '</div>';
+      const [bEdit,bDup,bDel] = c.querySelectorAll('.rc-acts button');
+      bEdit.onclick = ()=> editRole(r.id);
+      bDup.onclick  = ()=> duplicateRole(r.id);
+      if(bDel) bDel.onclick = ()=> deleteRole(r.id);
+      g.appendChild(c);
+    });
+  }
+
+  function renderMatrix(){
+    const r = sel(); if(!r) return;
+    draft = r.perms.map(m=>Object.assign({},m));
+    document.getElementById('mxRoleName').textContent = r.name;
+    document.getElementById('mxRoleDesc').textContent = r.desc;
+    document.getElementById('mxHeading').textContent = r.name + ' permissions';
+    document.getElementById('lockNote').style.display = r.system ? 'flex' : 'none';
+    document.getElementById('mxSave').disabled = !!r.system;
+    document.getElementById('mxSave').style.opacity = r.system ? .5 : 1;
+    paintMatrix();
+  }
+
+  function paintMatrix(){
+    const r = sel();
+    const body = document.getElementById('mxBody');
+    body.innerHTML = '';
+    MODULES.forEach((mod,i)=>{
+      const tr = document.createElement('tr');
+      const tdName = document.createElement('td');
+      tdName.innerHTML = '<span class="mx-mod">'+mod+'</span>';
+      tr.appendChild(tdName);
+      ACTS.forEach(a=>{
+        const td = document.createElement('td');
+        const box = document.createElement('span');
+        box.className = 'cbx' + (draft[i][a]?' on':'') + (r.system?' lock':'');
+        box.innerHTML = CHECK;
+        box.setAttribute('role','checkbox');
+        box.setAttribute('aria-checked', draft[i][a] ? 'true':'false');
+        box.setAttribute('aria-label', mod+' '+a);
+        if(!r.system) box.onclick = ()=>{ draft[i][a] = !draft[i][a]; paintMatrix(); };
+        td.appendChild(box); tr.appendChild(td);
+      });
+      const tdAll = document.createElement('td');
+      if(!r.system){
+        const on = ACTS.every(a=>draft[i][a]);
+        const b = document.createElement('button');
+        b.className='mx-all'; b.textContent = on ? 'none':'all';
+        b.onclick = ()=>{ ACTS.forEach(a=>draft[i][a] = !on); paintMatrix(); };
+        tdAll.appendChild(b);
+      }
+      tr.appendChild(tdAll);
+      body.appendChild(tr);
+    });
+    document.getElementById('mxCount').textContent = countPerms(draft)+' of '+TOTAL+' permissions granted';
+  }
+
+  function setAll(v){
+    if(sel().system) return;
+    draft = MODULES.map(()=>({c:v,r:v,u:v,d:v}));
+    paintMatrix();
+  }
+
+  function selectRole(id){ selectedId = id; editingNew = false; renderRoles(); renderMatrix(); syncForm(); }
+
+  function syncForm(){
+    const r = sel();
+    document.getElementById('formKicker').textContent = editingNew ? 'New role' : 'Edit role';
+    document.getElementById('formTitle').textContent  = editingNew ? 'Create a role' : 'Edit "'+r.name+'"';
+    document.getElementById('roleName').value = editingNew ? '' : r.name;
+    document.getElementById('roleDesc').value = editingNew ? '' : r.desc;
+  }
+
+  function editRole(id){
+    selectRole(id);
+    document.getElementById('roleName').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function newRole(){
+    editingNew = true;
+    syncForm();
+    document.getElementById('roleName').value = '';
+    document.getElementById('roleDesc').value = '';
+    document.getElementById('roleName').scrollIntoView({behavior:'smooth', block:'center'});
+    document.getElementById('roleName').focus();
+  }
+
+  function duplicateRole(id){
+    const src = ROLES.find(r=>r.id===id);
+    const copy = { id:'role_'+Date.now(), name:src.name+' (copy)', desc:src.desc, admins:0, perms:src.perms.map(m=>Object.assign({},m)) };
+    ROLES.push(copy); selectRole(copy.id);
+  }
+
+  function deleteRole(id){
+    const r = ROLES.find(x=>x.id===id);
+    if(r.system) return;
+    if(r.admins > 0){ alert('Reassign the '+r.admins+' admin'+(r.admins===1?'':'s')+' holding this role before deleting it.'); return; }
+    ROLES = ROLES.filter(x=>x.id!==id);
+    if(selectedId===id) selectedId = ROLES[0].id;
+    renderRoles(); renderMatrix(); syncForm();
+  }
+
+  function saveRole(){
+    const name = document.getElementById('roleName').value.trim();
+    const desc = document.getElementById('roleDesc').value.trim();
+    if(!name){ document.getElementById('roleName').focus(); return; }
+    if(editingNew){
+      const base = document.getElementById('roleBase').value;
+      let perms = blank();
+      if(base==='read') perms = readOnly();
+      else if(base!=='none'){ const s = ROLES.find(r=>r.id===base); if(s) perms = s.perms.map(m=>Object.assign({},m)); }
+      const nr = { id:'role_'+Date.now(), name, desc: desc||'Custom role', admins:0, perms };
+      ROLES.push(nr); editingNew = false; selectRole(nr.id);
+    } else {
+      const r = sel();
+      if(r.system) return;
+      r.name = name; r.desc = desc || r.desc; r.perms = draft.map(m=>Object.assign({},m));
+      renderRoles(); renderMatrix(); syncForm();
+    }
+  }
+
+  function cancelRole(){ editingNew = false; syncForm(); }
+
+  document.getElementById('mxSave').addEventListener('click', function(){
+    const r = sel(); if(r.system) return;
+    r.perms = draft.map(m=>Object.assign({},m));
+    renderRoles();
+    this.textContent = 'Saved';
+    setTimeout(()=>{ this.textContent = 'Save permissions'; }, 1200);
+  });
+
+  renderRoles(); renderMatrix(); syncForm();
+
+  const screens = ['login','home','users','roles','plans','opps','cms','broadcasts','reports'];
   function go(s){
     screens.forEach(x=>{
       document.getElementById('s-'+x).classList.toggle('on', x===s);
